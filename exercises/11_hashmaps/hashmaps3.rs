@@ -6,7 +6,7 @@
 // number of goals the team scored, and the total number of goals the team
 // conceded.
 
-use std::collections::HashMap;
+use std::{collections::HashMap, f32::consts::E};
 
 // A structure to store the goal details of a team.
 #[derive(Default)]
@@ -27,10 +27,14 @@ fn build_scores_table(results: &str) -> HashMap<&str, TeamScores> {
         let team_1_score: u8 = split_iterator.next().unwrap().parse().unwrap();
         let team_2_score: u8 = split_iterator.next().unwrap().parse().unwrap();
 
-        // TODO: Populate the scores table with the extracted details.
-        // Keep in mind that goals scored by team 1 will be the number of goals
-        // conceded by team 2. Similarly, goals scored by team 2 will be the
-        // number of goals conceded by team 1.
+        let t1_score = scores.entry(team_1_name).or_default();
+        t1_score.goals_scored += team_1_score;
+        t1_score.goals_conceded += team_2_score;
+
+        let t2_score = scores.entry(team_2_name).or_default();
+        t2_score.goals_scored += team_2_score;
+        t2_score.goals_conceded += team_1_score;
+
     }
 
     scores

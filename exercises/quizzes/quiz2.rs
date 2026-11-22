@@ -24,10 +24,23 @@ enum Command {
 }
 
 mod my_module {
-    use super::Command;
+    use std::vec;
 
-    // TODO: Complete the function as described above.
-    // pub fn transformer(input: ???) -> ??? { ??? }
+use super::Command;
+
+    pub fn transformer(input: Vec<(String, Command)>) -> Vec<String> {
+        let mut ret:Vec<String> =vec![];
+        for (v, c) in input {
+            let transformed = match c {
+                Command::Trim => v.trim().to_string(),
+                Command::Append(i) => format!("{v}{}", "bar".repeat(i)),
+                Command::Uppercase => v.to_uppercase(),
+            };
+            ret.push(transformed);
+        }
+
+        ret
+    }
 }
 
 fn main() {
@@ -38,6 +51,7 @@ fn main() {
 mod tests {
     // TODO: What do we need to import to have `transformer` in scope?
     // use ???;
+    use super::my_module::transformer;
     use super::Command;
 
     #[test]
